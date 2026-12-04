@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClaimShield AI — Fight Denied Medical Claims & Bills</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --border: #e2e8f0;
+      --warn-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    main {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 20px 60px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      align-items: center;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: #e2e8f0; }
+    .results { display: none; }
+    .results.visible { display: block; }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--warn-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stat-box .label {
+      font-size: 0.8rem;
+      color: #1e40af;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-box .value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    ul.checklist {
+      padding-left: 20px;
+      margin: 10px 0 0;
+    }
+    ul.checklist li { margin-bottom: 8px; }
+    pre.letter {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      white-space: pre-wrap;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🛡️ ClaimShield AI <span class="badge">Beta</span></div>
+    <div style="font-size: 0.85rem; color: var(--muted);">Consumer Medical Bill &amp; Appeal Navigator</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Turn Denied Insurance Claims Into Approved Appeals</h1>
+      <p>19% of in-network claims are denied, yet fewer than 1% are appealed. Paste your denial notice or bill below—our AI translates the jargon, spots errors, and drafts a ready-to-send appeal letter.</p>
+    </section>
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label for="patientName">Patient Name</label>
+          <input id="patientName" placeholder="e.g. Priya Sharma" />
+        </div>
+        <div>
+          <label for="insurer">Insurance Company</label>
+          <input id="insurer" placeholder="e.g. BlueCross / Aetna / United" />
+        </div>
+        <div>
+          <label for="claimNumber">Claim / Reference #</label>
+          <input id="claimNumber" placeholder="e.g. CLM-904821" />
+        </div>
+        <div>
+          <label for="serviceDate">Date of Service</label>
+          <input id="serviceDate" placeholder="e.g. 2026-10-14" />
+        </div>
+        <div>
+          <label for="amount">Disputed Amount</label>
+          <input id="amount" placeholder="e.g. $1,450.00" />
+        </div>
+      </div>
+
+      <label for="claimText">Paste Denial Letter, EOB, or Itemized Bill Text</label>
+      <textarea id="claimText" placeholder="Paste the text from your denial letter or Explanation of Benefits here..."></textarea>
+
+      <div class="actions">
+        <button id="analyzeBtn">Analyze &amp; Generate Appeal</button>
+        <button id="sampleBtn" class="secondary" type="button">Load Sample Denied Claim</button>
+      </div>
+    </section>
+
+    <section id="results" class="results">
+      <div class="card">
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="label">Detected Denial Type</div>
+            <div class="value" id="resCategory">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Historical Overturn Rate</div>
+            <div class="value" id="resOverturn">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Applicable Protection</div>
+            <div class="value" id="resCitation" style="font-size: 0.95rem;">—</div>
+          </div>
+        </div>
+
+        <h3>Plain-English Explanation</h3>
+        <p id="resPlain"></p>
+
+        <h3>Your Step-by-Step Action Plan</h3>
+        <ul class="checklist" id="resChecklist"></ul>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0;">Ready-to-Send Appeal Letter</h3>
+          <div style="display:flex; gap:8px;">
+            <button id="copyBtn" class="secondary" type="button">Copy Letter</button>
+            <button id="downloadBtn" class="secondary" type="button">Download .TXT</button>
+          </div>
+        </div>
+        <pre class="letter" id="resLetter"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const sampleText = `EXPLANATION OF BENEFITS - CLAIM DENIED
+Reason Code: PR-197
+Description: Precertification / Prior Authorization absent. Services were rendered without required prior authorization on file.
+Billed Amount: $2,840.00
+Patient Responsibility: $2,840.00`;
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      document.getElementById('patientName').value = 'Alex Rivera';
+      document.getElementById('insurer').value = 'UnitedHealthcare';
+      document.getElementById('claimNumber').value = 'UHC-2026-88412';
+      document.getElementById('serviceDate').value = 'November 12, 2026';
+      document.getElementById('amount').value = '$2,840.00';
+      document.getElementById('claimText').value = sampleText;
+    });
+
+    function analyzeClaimLocal({ text, insurer, patientName, claimNumber, serviceDate, amount }) {
+      const lower = (text || '').toLowerCase();
+      let category = 'Administrative / Coding Error';
+      let overturnRate = '34% – 65%';
+      let plainEnglish = 'Your insurer denied this claim due to a processing, coding, or documentation mismatch—not because the care was unnecessary.';
+      let issues = [];
+      let checklist = [];
+      let legalCitation = 'ERISA Section 503 & ACA Internal/External Appeal Rights (45 CFR § 147.136)';
+
+      if (lower.includes('prior auth') || lower.includes('pre-authorization') || lower.includes('preauthorization') || lower.includes('referral')) {
+        category = 'Missing Prior Authorization / Referral';
+        overturnRate = '80.7%';
+        plainEnglish = 'The insurer claims they did not approve this service before it happened. However, 80.7% of prior-authorization denials that are appealed get overturned, especially if the care was urgent or your doctor can confirm medical necessity.';
+        issues.push('Retroactive authorization or emergency exception may apply.');
+        checklist = [
+          'Call your doctor’s billing office and ask if a prior authorization was submitted.',
+          'Request a "Retroactive Authorization" or "Peer-to-Peer Review" from your physician.',
+          'Send the appeal letter below within 180 days of the denial notice.',
+        ];
+      } else if (lower.includes('out-of-network') || lower.includes('out of network') || lower.includes('non-participating')) {
+        category = 'Out-of-Network / Surprise Billing';
+        overturnRate = '55% – 75%';
+        plainEnglish = 'You were billed at out-of-network rates. If this was an emergency, or if you went to an in-network hospital but were treated by an out-of-network specialist, federal law likely protects you.';
+        legalCitation = 'Federal No Surprises Act (45 CFR § 149.410)';
+        issues.push('Potential violation of the Federal No Surprises Act.');
+        checklist = [
+          'Verify whether the facility itself was in-network.',
+          'Do NOT pay the balance bill yet—notify the provider you are disputing under the No Surprises Act.',
+          'Submit the appeal letter citing surprise billing protections.',
+        ];
+      } else if (lower.includes('duplicate') || lower.includes('already paid') || lower.includes('upcod')) {
+        category = 'Duplicate Charge / Billing Error';
+        overturnRate = '70% – 90%';
+        plainEnglish = 'The bill or claim appears to contain a duplicate line item or a coding mismatch. This is one of the easiest errors to fix.';
+        issues.push('Potential duplicate CPT code or unbundled billing.');
+        checklist = [
+          'Request a fully itemized bill with CPT/HCPCS codes from the provider.',
+          'Highlight the duplicate or mismatched line items.',
+          'Send the dispute letter to both the insurer and the provider’s billing department.',
+        ];
+      } else if (lower.includes('medical necessity') || lower.includes('not medically necessary') || lower.includes('experimental')) {
+        category = 'Medical Necessity';
+        overturnRate = '34% – 50%';
+        plainEnglish = 'The insurer’s automated system or reviewer decided this treatment wasn’t strictly necessary. These are frequently overturned when your doctor submits clinical notes explaining why it was required.';
+        issues.push('Insurer may have used generic criteria rather than your specific medical history.');
+        checklist = [
+          'Ask your doctor for a "Letter of Medical Necessity" and relevant chart notes.',
+          'Request the exact clinical guidelines the insurer used to deny the claim.',
+          'Submit the formal internal appeal with your doctor’s supporting notes.',
+        ];
+      } else {
+        issues.push('Unspecified or administrative denial ("Other" / coding mismatch).');
+        checklist = [
+          'Request the specific denial code and Explanation of Benefits (EOB).',
+          'Ask your provider’s billing team to verify the CPT and ICD-10 diagnosis codes.',
+          'Submit the formal appeal letter below to preserve your 180-day appeal window.',
+        ];
+      }
+
+      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      const pName = patientName || '[Your Full Name]';
+      const insName = insurer || '[Insurance Company Name]';
+      const cNum = claimNumber || '[Claim / Reference Number]';
+      const sDate = serviceDate || '[Date of Service]';
+      const amt = amount || '[Billed Amount]';
+
+      const appealLetter = `${today}\n\nTo: Appeals & Grievances Department\n${insName}\n\nRE: Formal Appeal of Denied Claim\nPatient Name: ${pName}\nClaim Number: ${cNum}\nDate of Service: ${sDate}\nDisputed Amount: ${amt}\nDenial Category: ${category}\n\nDear Appeals Committee,\n\nI am writing to formally appeal the denial of the above-referenced claim for services rendered on ${sDate}. According to your notice, this claim was denied under the category of "${category}."\n\nI believe this denial is incorrect and should be overturned for the following reasons:\n1. The care provided was appropriate, ordered by my treating physician, and covered under my active policy.\n2. Under ${legalCitation}, I am entitled to a full and fair review of this claim, including access to all documents, clinical guidelines, and records relevant to this determination.\n3. ${issues[0] || 'Any administrative or coding discrepancy should be resolved in coordination with the rendering provider rather than shifting the financial burden to the patient.'}\n\nI respectfully request that you reverse this denial and process the claim for payment at the appropriate in-network benefit level.\n\nSincerely,\n\n${pName}\n[Your Phone Number]\n[Your Email Address]`;
+
+      return { category, overturnRate, plainEnglish, legalCitation, issues, checklist, appealLetter };
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', async () => {
+      const text = document.getElementById('claimText').value.trim();
+      if (!text) {
+        alert('Please paste your denial text or click "Load Sample Denied Claim".');
+        return;
+      }
+
+      const payload = {
+        text,
+        patientName: document.getElementById('patientName').value.trim(),
+        insurer: document.getElementById('insurer').value.trim(),
+        claimNumber: document.getElementById('claimNumber').value.trim(),
+        serviceDate: document.getElementById('serviceDate').value.trim(),
+        amount: document.getElementById('amount').value.trim(),
+      };
+
+      let data;
+      try {
+        const res = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('Server error');
+        data = await res.json();
+      } catch (err) {
+        data = analyzeClaimLocal(payload);
+      }
+
+      document.getElementById('resCategory').textContent = data.category;
+      document.getElementById('resOverturn').textContent = data.overturnRate;
+      document.getElementById('resCitation').textContent = data.legalCitation;
+      document.getElementById('resPlain').textContent = data.plainEnglish;
+
+      const list = document.getElementById('resChecklist');
+      list.innerHTML = '';
+      data.checklist.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        list.appendChild(li);
+      });
+
+      document.getElementById('resLetter').textContent = data.appealLetter;
+      document.getElementById('results').classList.add('visible');
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const letter = document.getElementById('resLetter').textContent;
+      navigator.clipboard.writeText(letter);
+      document.getElementById('copyBtn').textContent = 'Copied!';
+      setTimeout(() => { document.getElementById('copyBtn').textContent = 'Copy Letter'; }, 2000);
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const letter = document.getElementById('resLetter').textContent;
+      const blob = new Blob([letter], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'insurance-appeal-letter.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
