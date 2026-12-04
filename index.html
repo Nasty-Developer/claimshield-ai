@@ -1,404 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClaimShield AI — Fight Denied Medical Claims & Bills</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #10b981;
-      --border: #e2e8f0;
-      --warn-bg: #eff6ff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      background: #dbeafe;
-      color: #1e40af;
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    main {
-      max-width: 960px;
-      margin: 32px auto;
-      padding: 0 20px 60px;
-    }
-    .hero {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-    .hero h1 {
-      font-size: 2.1rem;
-      margin: 0 0 10px;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      margin-bottom: 24px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--muted);
-    }
-    input, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-    textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-      align-items: center;
-    }
-    button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    button:hover { background: var(--primary-hover); }
-    button.secondary {
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    button.secondary:hover { background: #e2e8f0; }
-    .results { display: none; }
-    .results.visible { display: block; }
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .stat-box {
-      background: var(--warn-bg);
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .stat-box .label {
-      font-size: 0.8rem;
-      color: #1e40af;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-    .stat-box .value {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-    ul.checklist {
-      padding-left: 20px;
-      margin: 10px 0 0;
-    }
-    ul.checklist li { margin-bottom: 8px; }
-    pre.letter {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
-      white-space: pre-wrap;
-      font-family: Georgia, serif;
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ClaimShield AI — Turn a denied medical claim into an appeal that gets paid</title>
+<meta name="description" content="Paste a denial notice, EOB or hospital bill. ClaimShield names the exact denial type, shows your legal footing, and drafts a ready-to-send appeal letter in seconds." />
+<meta name="theme-color" content="#061219" />
+<meta property="og:title" content="ClaimShield AI — Fight denied medical claims" />
+<meta property="og:description" content="Read your denial in seconds, then send an appeal that cites the law your insurer has to answer to." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is ClaimShield legal advice?", "acceptedAnswer": { "@type": "Answer", "text": "No. ClaimShield is an information and document-drafting tool. It gives you the denial category, the federal rule that usually applies and a letter you can adapt. For advice about your specific case, speak to a patient advocate, your state insurance department or an attorney." } },
+    { "@type": "Question", "name": "Does ClaimShield cost anything?", "acceptedAnswer": { "@type": "Answer", "text": "No. The analyzer and the assistant are free to use and there is no account, no trial and no upsell." } },
+    { "@type": "Question", "name": "Is my medical information stored?", "acceptedAnswer": { "@type": "Answer", "text": "No. The text you paste is sent to the analysis endpoint, processed in memory and returned. Nothing is written to a database and nothing is attached to your identity." } },
+    { "@type": "Question", "name": "How long do I have to appeal a denial?", "acceptedAnswer": { "@type": "Answer", "text": "For most employer plans regulated by ERISA you have 180 days from the denial notice to file an internal appeal. Individual and marketplace plans commonly allow 180 days as well. Your denial letter states the exact deadline for your plan, and it is the number that controls." } },
+    { "@type": "Question", "name": "What is an independent external review?", "acceptedAnswer": { "@type": "Answer", "text": "It is a review by an independent organization after your internal appeal is upheld. Under the ACA most plans must offer it for medical-judgement denials. You usually have four months from the final internal denial to request it." } },
+    { "@type": "Question", "name": "What if I already paid the bill?", "acceptedAnswer": { "@type": "Answer", "text": "You can still appeal, and a reversal usually means a refund or a credit. Say in the letter that the bill was paid under protest and ask for reimbursement rather than reprocessing." } },
+    { "@type": "Question", "name": "What documents should I attach?", "acceptedAnswer": { "@type": "Answer", "text": "Always attach the denial letter and the Explanation of Benefits. Then add whatever supports your category: the physician's notes for a medical-necessity denial, the authorization number for a prior-auth denial, or the fully itemized bill for a billing error." } },
+    { "@type": "Question", "name": "Can my doctor help with the appeal?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, and often decisively. A one-page letter of medical necessity from your treating physician, plus a peer-to-peer review request, reverses more denials than anything a patient writes alone. Ask the billing office to request one on your behalf." } }
+  ]
+}
+</script>
 </head>
 <body>
-  <header>
-    <div class="logo">🛡️ ClaimShield AI <span class="badge">Beta</span></div>
-    <div style="font-size: 0.85rem; color: var(--muted);">Consumer Medical Bill &amp; Appeal Navigator</div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <h1>Turn Denied Insurance Claims Into Approved Appeals</h1>
-      <p>19% of in-network claims are denied, yet fewer than 1% are appealed. Paste your denial notice or bill below—our AI translates the jargon, spots errors, and drafts a ready-to-send appeal letter.</p>
-    </section>
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path class="draw" d="M24 4.5 41 10.6v13.9c0 9.3-6.6 15.9-17 18.6C13.6 40.4 7 33.8 7 24.5V10.6L24 4.5Z" stroke="url(#lg)" stroke-width="2.2" stroke-linejoin="round"/>
+      <path class="pulse" d="M14 24.5h5.4l2.6-6 3.6 11 2.6-5.2h5.8" stroke="#7CF0D8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs>
+        <linearGradient id="lg" x1="7" y1="5" x2="41" y2="43" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#5EE9CE"/><stop offset="1" stop-color="#0A6B5B"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <p class="loader-word">ClaimShield<span>AI</span></p>
+    <div class="loader-bar"><i></i></div>
+    <p class="loader-note">Preparing your appeal toolkit</p>
+  </div>
+</div>
 
-    <section class="card">
-      <div class="grid">
-        <div>
-          <label for="patientName">Patient Name</label>
-          <input id="patientName" placeholder="e.g. Priya Sharma" />
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="ClaimShield AI home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2.8 27.4 6.9v10.2c0 6.9-4.9 11.8-11.4 13.7C9.5 28.9 4.6 24 4.6 17.1V6.9L16 2.8Z" fill="url(#bg1)"/>
+        <path d="M9.4 16.2h3.2l1.7-4 2.4 8 1.6-3.6h3.3" stroke="#041B17" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="bg1" x1="5" y1="3" x2="27" y2="30" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6DEFD3"/><stop offset="1" stop-color="#0E9C84"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="brand-word">ClaimShield<i>AI</i></span>
+    </a>
+
+    <nav class="head-nav" aria-label="Sections">
+      <a href="#analyzer">Analyzer</a>
+      <a href="#how">How it works</a>
+      <a href="#denials">Denial types</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="btn btn-primary btn-sm" href="#analyzer">Appeal a denial</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#analyzer">Analyzer</a>
+    <a href="#how">How it works</a>
+    <a href="#denials">Denial types</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#faq">FAQ</a>
+    <a href="#deadlines">Deadlines</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Claim denial navigator</p>
+        <h1>A denial is not a no.<br /><em>It's a starting position.</em></h1>
+        <p class="hero-sub">
+          Paste the denial notice or the hospital bill. ClaimShield names the exact denial type,
+          shows the federal rule your insurer has to answer to, and drafts the appeal letter
+          you can send today.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#analyzer">
+            Analyze my denial
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.2-4.2M15 10l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
-        <div>
-          <label for="insurer">Insurance Company</label>
-          <input id="insurer" placeholder="e.g. BlueCross / Aetna / United" />
-        </div>
-        <div>
-          <label for="claimNumber">Claim / Reference #</label>
-          <input id="claimNumber" placeholder="e.g. CLM-904821" />
-        </div>
-        <div>
-          <label for="serviceDate">Date of Service</label>
-          <input id="serviceDate" placeholder="e.g. 2026-10-14" />
-        </div>
-        <div>
-          <label for="amount">Disputed Amount</label>
-          <input id="amount" placeholder="e.g. $1,450.00" />
-        </div>
+        <ul class="hero-facts">
+          <li><b>19%</b> of in-network claims are denied</li>
+          <li><b>&lt;1%</b> of people appeal</li>
+          <li><b>180 days</b> is usually your window</li>
+        </ul>
       </div>
 
-      <label for="claimText">Paste Denial Letter, EOB, or Itemized Bill Text</label>
-      <textarea id="claimText" placeholder="Paste the text from your denial letter or Explanation of Benefits here..."></textarea>
-
-      <div class="actions">
-        <button id="analyzeBtn">Analyze &amp; Generate Appeal</button>
-        <button id="sampleBtn" class="secondary" type="button">Load Sample Denied Claim</button>
-      </div>
-    </section>
-
-    <section id="results" class="results">
-      <div class="card">
-        <div class="stat-row">
-          <div class="stat-box">
-            <div class="label">Detected Denial Type</div>
-            <div class="value" id="resCategory">—</div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-card">
+          <div class="hv-top">
+            <span class="pill pill-live"><span class="dot"></span> Denial detected</span>
+            <span class="hv-code">CLM-2026-88412</span>
           </div>
-          <div class="stat-box">
-            <div class="label">Historical Overturn Rate</div>
-            <div class="value" id="resOverturn">—</div>
+          <h3>Missing prior authorization</h3>
+          <p class="hv-line">Your insurer says it never approved the service before it happened.</p>
+          <div class="hv-meter">
+            <div class="hv-meter-head"><span>Appeal overturn rate</span><b>80.7%</b></div>
+            <div class="meter"><i style="--w:80.7%"></i></div>
           </div>
-          <div class="stat-box">
-            <div class="label">Applicable Protection</div>
-            <div class="value" id="resCitation" style="font-size: 0.95rem;">—</div>
+          <div class="hv-letter">
+            <span class="hv-letter-tag">Drafting appeal</span>
+            <p>Under ERISA Section 503 and ACA appeal rights (45 CFR 147.136), I am entitled to a full and fair review…</p>
+            <div class="hv-bars"><i></i><i></i><i class="short"></i></div>
           </div>
         </div>
+        <div class="hv-float hv-float-a">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.6 12.3 7l4.9.7-3.6 3.4.9 4.9L10 13.7 5.5 16l.9-4.9L2.8 7.7 7.7 7 10 2.6Z" fill="#F5C36B"/></svg>
+          No Surprises Act
+        </div>
+        <div class="hv-float hv-float-b">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="#7CF0D8" stroke-width="2" stroke-linecap="round"/></svg>
+          Letter ready
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <h3>Plain-English Explanation</h3>
-        <p id="resPlain"></p>
+  <section class="statband">
+    <div class="wrap statband-inner">
+      <div class="stat" data-reveal>
+        <b data-count="19" data-suffix="%">19%</b>
+        <span>of in-network claims get denied every year</span>
+      </div>
+      <div class="stat" data-reveal style="--d:.08s">
+        <b data-count="1" data-prefix="&lt;" data-suffix="%">&lt;1%</b>
+        <span>of those denials are ever appealed</span>
+      </div>
+      <div class="stat" data-reveal style="--d:.16s">
+        <b data-count="180" data-suffix=" days">180 days</b>
+        <span>typical window to file an internal appeal</span>
+      </div>
+      <div class="stat" data-reveal style="--d:.24s">
+        <b>0</b>
+        <span>records kept. Nothing you paste is stored</span>
+      </div>
+    </div>
+  </section>
 
-        <h3>Your Step-by-Step Action Plan</h3>
-        <ul class="checklist" id="resChecklist"></ul>
+  <section class="section analyzer" id="analyzer">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow eyebrow-dark"><span class="dot"></span> The analyzer</p>
+        <h2>Read the denial. Then answer it.</h2>
+        <p class="sec-sub">
+          Six fields, one paste. ClaimShield returns the denial category, the historical overturn
+          rate, your legal footing and a letter you can copy, download or print.
+        </p>
       </div>
 
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <h3 style="margin:0;">Ready-to-Send Appeal Letter</h3>
-          <div style="display:flex; gap:8px;">
-            <button id="copyBtn" class="secondary" type="button">Copy Letter</button>
-            <button id="downloadBtn" class="secondary" type="button">Download .TXT</button>
+      <div class="analyzer-grid">
+        <form class="panel form-panel" id="claimForm" data-reveal novalidate>
+          <div class="panel-head">
+            <h3>Your claim</h3>
+            <button type="button" class="link-btn" id="clearBtn">Clear</button>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Patient name</span>
+              <input type="text" id="patientName" name="patientName" placeholder="Jordan Ellis" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Insurance company</span>
+              <input type="text" id="insurer" name="insurer" placeholder="UnitedHealthcare" />
+            </label>
+            <label class="field">
+              <span>Claim / reference #</span>
+              <input type="text" id="claimNumber" name="claimNumber" placeholder="UHC-2026-88412" />
+            </label>
+            <label class="field">
+              <span>Date of service</span>
+              <input type="text" id="serviceDate" name="serviceDate" placeholder="November 12, 2026" />
+            </label>
+            <label class="field">
+              <span>Disputed amount</span>
+              <input type="text" id="amount" name="amount" placeholder="$2,840.00" />
+            </label>
+            <label class="field">
+              <span>Denial code <i>(optional)</i></span>
+              <input type="text" id="denialCode" name="denialCode" placeholder="CO-197" />
+            </label>
+          </div>
+
+          <label class="field field-area">
+            <span>Denial letter, EOB or itemized bill text</span>
+            <textarea id="claimText" name="claimText" rows="7" placeholder="Paste the wording from your denial notice here. For example: &quot;Services denied. No prior authorization on file for the procedure performed on 11/12/2026.&quot;"></textarea>
+          </label>
+
+          <div class="form-foot">
+            <button type="button" class="chip-btn" id="sampleBtn">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 3h5l4 4v10H6V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 3v4h4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Load sample denial
+            </button>
+            <button type="submit" class="btn btn-primary btn-block" id="analyzeBtn">
+              <span class="btn-label">Analyze &amp; draft appeal</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="form-note">General information, not legal advice. Nothing is stored.</p>
+        </form>
+
+        <div class="results" id="results" data-reveal style="--d:.1s">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 5 41 11v13.4C41 33.8 34.4 40.2 24 43 13.6 40.2 7 33.8 7 24.4V11L24 5Z" stroke="#BFD4CE" stroke-width="1.8" stroke-dasharray="4 4"/><path d="M17 24.4l4.6 4.6L31.6 19" stroke="#0A6B5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Your analysis appears here</h3>
+            <p>Paste a denial on the left, or load the sample to see exactly what you get back.</p>
+            <ul class="empty-list">
+              <li>Denial category &amp; overturn rate</li>
+              <li>Legal footing and deadline</li>
+              <li>Action plan and document list</li>
+              <li>Ready-to-send appeal letter</li>
+            </ul>
+          </div>
+
+          <div class="loading-state" id="loadingState" hidden>
+            <div class="load-steps">
+              <p class="load-step" data-step="0"><span></span>Reading your denial notice</p>
+              <p class="load-step" data-step="1"><span></span>Matching it to a denial category</p>
+              <p class="load-step" data-step="2"><span></span>Applying your appeal rights</p>
+              <p class="load-step" data-step="3"><span></span>Drafting the letter</p>
+            </div>
+            <div class="skeleton">
+              <i class="sk sk-lg"></i><i class="sk"></i><i class="sk sk-sm"></i>
+              <i class="sk sk-block"></i><i class="sk"></i><i class="sk sk-sm"></i>
+            </div>
+          </div>
+
+          <article class="result-card" id="resultCard" hidden>
+            <header class="rc-head">
+              <div>
+                <p class="rc-kicker">Detected denial type</p>
+                <h3 id="resCategory">—</h3>
+              </div>
+              <span class="rc-badge" id="resBadge">—</span>
+            </header>
+
+            <div class="rc-meter">
+              <div class="rc-meter-head">
+                <span>Historical overturn rate when appealed</span>
+                <b id="resOverturn">—</b>
+              </div>
+              <div class="meter meter-lg"><i id="resMeterFill"></i></div>
+              <p class="rc-meter-note">Based on published appeal-outcome data for this denial category.</p>
+            </div>
+
+            <div class="rc-block">
+              <h4><span class="rc-num">01</span> Your legal footing</h4>
+              <p class="rc-cite" id="resCitation">—</p>
+              <p id="resPlain">—</p>
+            </div>
+
+            <div class="rc-block">
+              <h4><span class="rc-num">02</span> What is probably wrong</h4>
+              <ul class="rc-list" id="resIssues"></ul>
+            </div>
+
+            <div class="rc-block">
+              <h4><span class="rc-num">03</span> Do this next</h4>
+              <ol class="rc-steps" id="resChecklist"></ol>
+            </div>
+
+            <div class="rc-block">
+              <h4><span class="rc-num">04</span> Attach these</h4>
+              <ul class="rc-docs" id="resDocs"></ul>
+            </div>
+
+            <div class="letter-block">
+              <div class="letter-head">
+                <h4>Your appeal letter</h4>
+                <div class="letter-actions">
+                  <button type="button" class="mini-btn" id="copyBtn">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M13 7V5.6A1.6 1.6 0 0 0 11.4 4H5.6A1.6 1.6 0 0 0 4 5.6v5.8A1.6 1.6 0 0 0 5.6 13H7" stroke="currentColor" stroke-width="1.5"/></svg>
+                    Copy
+                  </button>
+                  <button type="button" class="mini-btn" id="downloadBtn">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.4-3.4M10 12 6.6 8.6M4 15.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    .TXT
+                  </button>
+                  <button type="button" class="mini-btn" id="printBtn">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 7V3.5h8V7M6 14H4.5A1.5 1.5 0 0 1 3 12.5v-4A1.5 1.5 0 0 1 4.5 7h11A1.5 1.5 0 0 1 17 8.5v4A1.5 1.5 0 0 1 15.5 14H14M6 11h8v5.5H6V11Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                    Print
+                  </button>
+                </div>
+              </div>
+              <pre class="letter" id="resLetter"></pre>
+            </div>
+
+            <p class="rc-disclaimer">This is a draft based on the text you pasted. Check the deadline and address printed on your own denial notice before you send it.</p>
+          </article>
+
+          <div class="error-card" id="errorCard" hidden>
+            <h3>That did not go through</h3>
+            <p id="errorMsg">The analysis service did not respond. Check your connection and try again.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="retryBtn">Try again</button>
           </div>
         </div>
-        <pre class="letter" id="resLetter"></pre>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <script>
-    const sampleText = `EXPLANATION OF BENEFITS - CLAIM DENIED
-Reason Code: PR-197
-Description: Precertification / Prior Authorization absent. Services were rendered without required prior authorization on file.
-Billed Amount: $2,840.00
-Patient Responsibility: $2,840.00`;
+  <section class="section how" id="how">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow eyebrow-dark"><span class="dot"></span> How it works</p>
+        <h2>Three steps, about four minutes.</h2>
+      </div>
+      <div class="how-grid">
+        <article class="how-card" data-reveal>
+          <span class="how-step">Step 1</span>
+          <h3>Paste the paperwork</h3>
+          <p>The denial letter, the Explanation of Benefits, or the itemized hospital bill. Plain text is enough, no uploads and no account.</p>
+          <div class="how-visual hv-paste" aria-hidden="true">
+            <i></i><i></i><i class="short"></i>
+          </div>
+        </article>
+        <article class="how-card" data-reveal style="--d:.08s">
+          <span class="how-step">Step 2</span>
+          <h3>See what it actually says</h3>
+          <p>The denial is sorted into a category, matched to the federal rule that governs it, and explained without the jargon.</p>
+          <div class="how-visual hv-tags" aria-hidden="true">
+            <span>Prior auth</span><span>No Surprises</span><span>ERISA</span>
+          </div>
+        </article>
+        <article class="how-card" data-reveal style="--d:.16s">
+          <span class="how-step">Step 3</span>
+          <h3>Send the appeal</h3>
+          <p>Copy the letter, print it, attach the documents it lists, and send it to the appeals address on your notice before the deadline.</p>
+          <div class="how-visual hv-send" aria-hidden="true">
+            <span class="hv-send-pill">Copy letter</span>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h14m0 0-5-5m5 5-5 5" stroke="#0A6B5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    document.getElementById('sampleBtn').addEventListener('click', () => {
-      document.getElementById('patientName').value = 'Alex Rivera';
-      document.getElementById('insurer').value = 'UnitedHealthcare';
-      document.getElementById('claimNumber').value = 'UHC-2026-88412';
-      document.getElementById('serviceDate').value = 'November 12, 2026';
-      document.getElementById('amount').value = '$2,840.00';
-      document.getElementById('claimText').value = sampleText;
-    });
+  <section class="section denials" id="denials">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow eyebrow-dark"><span class="dot"></span> Denial types</p>
+        <h2>Five denials. Five different fights.</h2>
+        <p class="sec-sub">Pick the one that looks like yours. It loads a matching example straight into the analyzer.</p>
+      </div>
+      <div class="denial-grid">
+        <button class="denial-card" data-reveal data-sample="priorAuth">
+          <span class="dc-rate">80.7%</span>
+          <h3>Prior authorization</h3>
+          <p>The insurer says the service was never approved in advance.</p>
+          <span class="dc-go">Try this example <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.2-4.2M15 10l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="denial-card" data-reveal data-sample="outOfNetwork" style="--d:.06s">
+          <span class="dc-rate">55–75%</span>
+          <h3>Surprise billing</h3>
+          <p>An out-of-network provider billed you at a hospital you thought was covered.</p>
+          <span class="dc-go">Try this example <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.2-4.2M15 10l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="denial-card" data-reveal data-sample="duplicate" style="--d:.12s">
+          <span class="dc-rate">70–90%</span>
+          <h3>Billing error</h3>
+          <p>A duplicate line, an unbundled code, or a charge for something never done.</p>
+          <span class="dc-go">Try this example <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.2-4.2M15 10l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="denial-card" data-reveal data-sample="necessity" style="--d:.18s">
+          <span class="dc-rate">34–50%</span>
+          <h3>Medical necessity</h3>
+          <p>A reviewer decided the treatment was not needed for your condition.</p>
+          <span class="dc-go">Try this example <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.2-4.2M15 10l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="denial-card" data-reveal data-sample="admin" style="--d:.24s">
+          <span class="dc-rate">34–65%</span>
+          <h3>Administrative</h3>
+          <p>A coding, coordination or filing problem rather than a medical one.</p>
+          <span class="dc-go">Try this example <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.2-4.2M15 10l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="denial-aside" data-reveal style="--d:.3s">
+          <h3>Not sure which one it is?</h3>
+          <p>Paste the wording into the analyzer. It reads the denial and tells you, which is usually the hardest part on your own.</p>
+          <a class="btn btn-dark btn-sm" href="#analyzer">Open the analyzer</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    function analyzeClaimLocal({ text, insurer, patientName, claimNumber, serviceDate, amount }) {
-      const lower = (text || '').toLowerCase();
-      let category = 'Administrative / Coding Error';
-      let overturnRate = '34% – 65%';
-      let plainEnglish = 'Your insurer denied this claim due to a processing, coding, or documentation mismatch—not because the care was unnecessary.';
-      let issues = [];
-      let checklist = [];
-      let legalCitation = 'ERISA Section 503 & ACA Internal/External Appeal Rights (45 CFR § 147.136)';
+  <section class="section assistant" id="assistant">
+    <div class="wrap assistant-grid">
+      <div class="assistant-copy" data-reveal>
+        <p class="eyebrow eyebrow-dark"><span class="dot"></span> The assistant</p>
+        <h2>Ask it anything you'd ask a patient advocate.</h2>
+        <p class="sec-sub">
+          The assistant runs on the same denial playbook as the analyzer. It explains the jargon,
+          tells you what the deadlines mean, and can read a denial you paste in.
+        </p>
+        <ul class="assistant-list">
+          <li><b>Plain answers</b> on prior auth, surprise billing, ERISA, external review and balance bills.</li>
+          <li><b>Reads a denial</b> you paste and names the category instantly.</li>
+          <li><b>Knows its limits</b>. General information only, never a legal opinion.</li>
+        </ul>
+        <p class="assistant-note">Answers come from a fixed, reviewed playbook rather than a generative model, so the same question always gets the same careful answer.</p>
+      </div>
 
-      if (lower.includes('prior auth') || lower.includes('pre-authorization') || lower.includes('preauthorization') || lower.includes('referral')) {
-        category = 'Missing Prior Authorization / Referral';
-        overturnRate = '80.7%';
-        plainEnglish = 'The insurer claims they did not approve this service before it happened. However, 80.7% of prior-authorization denials that are appealed get overturned, especially if the care was urgent or your doctor can confirm medical necessity.';
-        issues.push('Retroactive authorization or emergency exception may apply.');
-        checklist = [
-          'Call your doctor’s billing office and ask if a prior authorization was submitted.',
-          'Request a "Retroactive Authorization" or "Peer-to-Peer Review" from your physician.',
-          'Send the appeal letter below within 180 days of the denial notice.',
-        ];
-      } else if (lower.includes('out-of-network') || lower.includes('out of network') || lower.includes('non-participating')) {
-        category = 'Out-of-Network / Surprise Billing';
-        overturnRate = '55% – 75%';
-        plainEnglish = 'You were billed at out-of-network rates. If this was an emergency, or if you went to an in-network hospital but were treated by an out-of-network specialist, federal law likely protects you.';
-        legalCitation = 'Federal No Surprises Act (45 CFR § 149.410)';
-        issues.push('Potential violation of the Federal No Surprises Act.');
-        checklist = [
-          'Verify whether the facility itself was in-network.',
-          'Do NOT pay the balance bill yet—notify the provider you are disputing under the No Surprises Act.',
-          'Submit the appeal letter citing surprise billing protections.',
-        ];
-      } else if (lower.includes('duplicate') || lower.includes('already paid') || lower.includes('upcod')) {
-        category = 'Duplicate Charge / Billing Error';
-        overturnRate = '70% – 90%';
-        plainEnglish = 'The bill or claim appears to contain a duplicate line item or a coding mismatch. This is one of the easiest errors to fix.';
-        issues.push('Potential duplicate CPT code or unbundled billing.');
-        checklist = [
-          'Request a fully itemized bill with CPT/HCPCS codes from the provider.',
-          'Highlight the duplicate or mismatched line items.',
-          'Send the dispute letter to both the insurer and the provider’s billing department.',
-        ];
-      } else if (lower.includes('medical necessity') || lower.includes('not medically necessary') || lower.includes('experimental')) {
-        category = 'Medical Necessity';
-        overturnRate = '34% – 50%';
-        plainEnglish = 'The insurer’s automated system or reviewer decided this treatment wasn’t strictly necessary. These are frequently overturned when your doctor submits clinical notes explaining why it was required.';
-        issues.push('Insurer may have used generic criteria rather than your specific medical history.');
-        checklist = [
-          'Ask your doctor for a "Letter of Medical Necessity" and relevant chart notes.',
-          'Request the exact clinical guidelines the insurer used to deny the claim.',
-          'Submit the formal internal appeal with your doctor’s supporting notes.',
-        ];
-      } else {
-        issues.push('Unspecified or administrative denial ("Other" / coding mismatch).');
-        checklist = [
-          'Request the specific denial code and Explanation of Benefits (EOB).',
-          'Ask your provider’s billing team to verify the CPT and ICD-10 diagnosis codes.',
-          'Submit the formal appeal letter below to preserve your 180-day appeal window.',
-        ];
-      }
+      <div class="chat-shell" data-reveal style="--d:.1s">
+        <div class="chat-head">
+          <div class="chat-id">
+            <span class="chat-avatar" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 26.5 6.8v9.6c0 6.5-4.6 11.1-10.5 12.9C10.1 27.5 5.5 22.9 5.5 16.4V6.8L16 3Z" fill="url(#ca)"/><path d="M10.4 16h2.9l1.5-3.6 2.2 7.2 1.4-3.2h3" stroke="#04211C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="ca" x1="6" y1="3" x2="26" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#6DEFD3"/><stop offset="1" stop-color="#0E9C84"/></linearGradient></defs></svg>
+            </span>
+            <div>
+              <b>ClaimShield Assistant</b>
+              <span class="chat-status"><i></i> Playbook v1 · instant answers</span>
+            </div>
+          </div>
+          <button type="button" class="link-btn" id="chatReset">Reset</button>
+        </div>
 
-      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-      const pName = patientName || '[Your Full Name]';
-      const insName = insurer || '[Insurance Company Name]';
-      const cNum = claimNumber || '[Claim / Reference Number]';
-      const sDate = serviceDate || '[Date of Service]';
-      const amt = amount || '[Billed Amount]';
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
 
-      const appealLetter = `${today}\n\nTo: Appeals & Grievances Department\n${insName}\n\nRE: Formal Appeal of Denied Claim\nPatient Name: ${pName}\nClaim Number: ${cNum}\nDate of Service: ${sDate}\nDisputed Amount: ${amt}\nDenial Category: ${category}\n\nDear Appeals Committee,\n\nI am writing to formally appeal the denial of the above-referenced claim for services rendered on ${sDate}. According to your notice, this claim was denied under the category of "${category}."\n\nI believe this denial is incorrect and should be overturned for the following reasons:\n1. The care provided was appropriate, ordered by my treating physician, and covered under my active policy.\n2. Under ${legalCitation}, I am entitled to a full and fair review of this claim, including access to all documents, clinical guidelines, and records relevant to this determination.\n3. ${issues[0] || 'Any administrative or coding discrepancy should be resolved in coordination with the rendering provider rather than shifting the financial burden to the patient.'}\n\nI respectfully request that you reverse this denial and process the claim for payment at the appropriate in-network benefit level.\n\nSincerely,\n\n${pName}\n[Your Phone Number]\n[Your Email Address]`;
+        <div class="chat-chips" id="chatChips"></div>
 
-      return { category, overturnRate, plainEnglish, legalCitation, issues, checklist, appealLetter };
-    }
+        <form class="chat-form" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Ask about your denial…" autocomplete="off" aria-label="Message the assistant" />
+          <button type="submit" class="chat-send" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
 
-    document.getElementById('analyzeBtn').addEventListener('click', async () => {
-      const text = document.getElementById('claimText').value.trim();
-      if (!text) {
-        alert('Please paste your denial text or click "Load Sample Denied Claim".');
-        return;
-      }
+  <section class="section deadlines" id="deadlines">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow eyebrow-dark"><span class="dot"></span> Deadlines</p>
+        <h2>The clock is the part people miss.</h2>
+        <p class="sec-sub">A rough map of how a denial becomes a decision. Your own notice states the dates that actually bind you.</p>
+      </div>
+      <ol class="timeline">
+        <li data-reveal>
+          <span class="tl-day">Day 0</span>
+          <h3>Denial arrives</h3>
+          <p>Keep the envelope, the letter and the EOB together. Note the date on the notice, not the date you opened it.</p>
+        </li>
+        <li data-reveal style="--d:.08s">
+          <span class="tl-day">Within 30 days</span>
+          <h3>Ask for the file</h3>
+          <p>Request the denial code, the clinical guideline used, and the full claim file. You are entitled to all of it free of charge.</p>
+        </li>
+        <li data-reveal style="--d:.16s">
+          <span class="tl-day">Up to 180 days</span>
+          <h3>File the internal appeal</h3>
+          <p>Most employer plans give you 180 days from the notice. This is the step that protects every later right.</p>
+        </li>
+        <li data-reveal style="--d:.24s">
+          <span class="tl-day">After the appeal</span>
+          <h3>Go external</h3>
+          <p>If the denial is upheld, most plans must offer an independent external review. You usually have four months to ask.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-      const payload = {
-        text,
-        patientName: document.getElementById('patientName').value.trim(),
-        insurer: document.getElementById('insurer').value.trim(),
-        claimNumber: document.getElementById('claimNumber').value.trim(),
-        serviceDate: document.getElementById('serviceDate').value.trim(),
-        amount: document.getElementById('amount').value.trim(),
-      };
+  <section class="section faq" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow eyebrow-dark"><span class="dot"></span> FAQ</p>
+        <h2>Straight answers to the awkward questions.</h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details class="faq-item" open>
+          <summary>Is ClaimShield legal advice?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>No. It is an information and document-drafting tool. It gives you the denial category, the federal rule that usually applies, and a letter you can adapt. For advice on your specific case, speak to a patient advocate, your state insurance department, or an attorney.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does it cost anything?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>No. No account, no trial, no card. The analyzer and the assistant are free to use.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is my medical information stored?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>No. The text you paste is sent to the analysis endpoint, processed in memory and returned. Nothing is written to a database and nothing is tied to your identity.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How long do I have to appeal?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>For most employer plans regulated by ERISA you get 180 days from the denial notice to file an internal appeal, and individual and marketplace plans commonly allow the same. Your denial letter states the exact deadline, and that number controls.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What is an independent external review?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>A review by an outside organization once your internal appeal is upheld. Under the ACA most plans must offer it for denials that turn on medical judgement. You usually have four months from the final internal denial to request it.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What if I already paid the bill?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>You can still appeal, and a reversal normally means a refund or a credit. Say in the letter that you paid under protest and ask for reimbursement rather than reprocessing.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What documents should I attach?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Always the denial letter and the EOB. Then whatever supports your category: physician notes for medical necessity, the authorization number for prior auth, or the fully itemized bill for a billing error. The analyzer lists the exact set after it reads your notice.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can my doctor help?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Yes, often decisively. A one-page letter of medical necessity from your treating physician, plus a peer-to-peer review request, reverses more denials than anything a patient can write alone. Ask the billing office to request one.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
 
-      let data;
-      try {
-        const res = await fetch('/api/analyze', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error('Server error');
-        data = await res.json();
-      } catch (err) {
-        data = analyzeClaimLocal(payload);
-      }
+  <section class="cta-band">
+    <div class="wrap cta-inner" data-reveal>
+      <div>
+        <h2>You are one letter away from a second opinion.</h2>
+        <p>No account. No upload. Nothing kept.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="#analyzer">
+        Analyze my denial
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.2-4.2M15 10l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
 
-      document.getElementById('resCategory').textContent = data.category;
-      document.getElementById('resOverturn').textContent = data.overturnRate;
-      document.getElementById('resCitation').textContent = data.legalCitation;
-      document.getElementById('resPlain').textContent = data.plainEnglish;
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <a class="brand brand-foot" href="#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2.8 27.4 6.9v10.2c0 6.9-4.9 11.8-11.4 13.7C9.5 28.9 4.6 24 4.6 17.1V6.9L16 2.8Z" fill="url(#bg2)"/>
+          <path d="M9.4 16.2h3.2l1.7-4 2.4 8 1.6-3.6h3.3" stroke="#041B17" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="bg2" x1="5" y1="3" x2="27" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6DEFD3"/><stop offset="1" stop-color="#0E9C84"/></linearGradient></defs>
+        </svg>
+        <span class="brand-word">ClaimShield<i>AI</i></span>
+      </a>
+      <p>Consumer medical claim denial analyzer and appeal letter generator.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#analyzer">Analyzer</a>
+      <a href="#denials">Denial types</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="foot-meta">
+      <p class="foot-legal">ClaimShield provides general information and document drafts, not legal or medical advice. It is not affiliated with any insurer.</p>
+      <p class="foot-credit">Designed and built by <a href="https://tanudeveloper.vercel.app" target="_blank" rel="noopener">Tanu Developer</a></p>
+    </div>
+  </div>
+</footer>
 
-      const list = document.getElementById('resChecklist');
-      list.innerHTML = '';
-      data.checklist.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        list.appendChild(li);
-      });
+<button class="chat-fab" id="chatFab" aria-label="Open the assistant">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-5.2l-4 3.4V16H7a2.5 2.5 0 0 1-2.5-2.5v-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+</button>
 
-      document.getElementById('resLetter').textContent = data.appealLetter;
-      document.getElementById('results').classList.add('visible');
-      document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      const letter = document.getElementById('resLetter').textContent;
-      navigator.clipboard.writeText(letter);
-      document.getElementById('copyBtn').textContent = 'Copied!';
-      setTimeout(() => { document.getElementById('copyBtn').textContent = 'Copy Letter'; }, 2000);
-    });
-
-    document.getElementById('downloadBtn').addEventListener('click', () => {
-      const letter = document.getElementById('resLetter').textContent;
-      const blob = new Blob([letter], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'insurance-appeal-letter.txt';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-  </script>
+<script src="app.js" defer></script>
+<script src="assistant.js" defer></script>
 </body>
 </html>
